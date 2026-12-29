@@ -21,3 +21,5 @@ This site must never touch Raj's real Firestore data.
 - Separate service-worker cache name (`ledger-dev-*`) and no Firebase CDN caching in `sw.js`.
 
 Never copy this DEV patch back into `Test2`/`main`.
+
+- Dummy/sample data: `js/dev-seed.js` (dev repo only, never copy to Test2/main) seeds [DEV] transactions, budgets, goals, debts and rules once per browser; red banner has **Reset dummy data** to clear and reseed.

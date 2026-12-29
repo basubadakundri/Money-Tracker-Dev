@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Ledger DEV – test only",
+  "name": "DEV \u2013 Ledger Money Tracker (test only)",
   "short_name": "Ledger DEV",
-  "description": "DEV test site, local-only, no cloud sync",
+  "description": "Fast, liquid-glass personal budget and cloud finance tracker",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

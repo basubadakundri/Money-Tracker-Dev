@@ -1,0 +1,51 @@
+{
+  "id": "./",
+  "name": "Ledger DEV – test only",
+  "short_name": "Ledger DEV",
+  "description": "DEV test site, local-only, no cloud sync",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#e6ecf8",
+  "theme_color": "#e6ecf8",
+  "categories": [
+    "finance",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "https://basubadakundri.github.io/Money-Tracker/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://basubadakundri.github.io/Money-Tracker/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "https://basubadakundri.github.io/Money-Tracker/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://basubadakundri.github.io/Money-Tracker/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "https://basubadakundri.github.io/Money-Tracker/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

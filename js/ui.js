@@ -462,9 +462,13 @@ function render(){
       '</div>'
     : '';
 
+  var headStart = V.view === "overview"
+    ? '<div class="ov-top-row">'+ titleHtml + ovToggles + '</div>'
+    : titleHtml;
+
   $("#main").innerHTML = '<header>'+
-    titleHtml +
-    '<div class="hr">'+ ovToggles +
+    headStart +
+    '<div class="hr">'+
       (mn ? '<div class="mn"><button data-act="pm" aria-label="Previous month">‹</button><span>'+ML(V.month)+'</span><button data-act="nm" aria-label="Next month">›</button></div>'+(V.month!==ym(new Date())?'<button class="chip" data-act="today">Today</button>':'') : '')+
       (V.view==="debts" ? '<button class="btn" data-act="dnew">+ New</button>' : V.view==="goals" ? '<button class="btn" data-act="gnew">+ New goal</button>' : V.view==="set" ? '' : '<button class="btn" data-act="add">+ Add</button>')+
     '</div></header>'+

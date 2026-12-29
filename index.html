@@ -11,17 +11,17 @@
 <title>DEV – Ledger Money Tracker (test only)</title>
 <link rel="icon" type="image/png" sizes="32x32" href="https://basubadakundri.github.io/Money-Tracker/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://basubadakundri.github.io/Money-Tracker/apple-touch-icon.png">
-<link rel="manifest" href="manifest.json?v=20261229-21">
+<link rel="manifest" href="manifest.json?v=20261229-22">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=20261229-21">
+<link rel="stylesheet" href="style.css?v=20261229-22">
 
 <!-- DEV SITE: Firebase scripts removed on purpose. Local-only test data, no cloud sign-in/sync. -->
-<script defer src="js/sync-core.js?v=20261229-21"></script>
-<script defer src="js/state.js?v=20261229-21"></script>
-<script defer src="js/ui.js?v=20261229-21"></script>
-<script defer src="js/sync.js?v=20261229-21"></script>
-<script defer src="js/dev-seed.js?v=20261229-21"></script>
-<script defer src="js/app.js?v=20261229-21"></script>
+<script defer src="js/sync-core.js?v=20261229-22"></script>
+<script defer src="js/state.js?v=20261229-22"></script>
+<script defer src="js/ui.js?v=20261229-22"></script>
+<script defer src="js/sync.js?v=20261229-22"></script>
+<script defer src="js/dev-seed.js?v=20261229-22"></script>
+<script defer src="js/app.js?v=20261229-22"></script>
 </head>
 <body>
 <div id="dev-banner" style="position:sticky;top:0;z-index:9999;background:#b91c1c;color:#fff;text-align:center;font:700 14px/1.4 system-ui;padding:8px 12px">DEV TEST SITE — local test data only · cloud sync OFF · not your real Money Tracker <button id="dev-reset" type="button" style="margin-left:10px;background:#fff;color:#b91c1c;border:0;border-radius:99px;padding:3px 10px;font:700 12px system-ui;cursor:pointer">Reset dummy data</button></div>
@@ -48,8 +48,8 @@
 if ("serviceWorker" in navigator) {
   var hadCtrl = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener("controllerchange", function(){
-    if (hadCtrl && !sessionStorage.getItem("dev-sw-reloaded-20261229-21")) {
-      sessionStorage.setItem("dev-sw-reloaded-20261229-21","1");
+    if (hadCtrl && !sessionStorage.getItem("dev-sw-reloaded-20261229-22")) {
+      sessionStorage.setItem("dev-sw-reloaded-20261229-22","1");
       location.reload();
     }
   });

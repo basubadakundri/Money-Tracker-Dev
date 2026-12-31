@@ -1961,3 +1961,14 @@ html:root[data-style="clay"] .am.expense { color: var(--text-strong); }
   html:root[data-style="clay"] .ov-btn { min-height: 44px; padding: 0 13px; }
   html:root[data-style="clay"] .ov-btn-ic { width: 44px; min-width: 44px; padding: 0; }
 }
+
+/* Debt filter + settled short rows (Dev 2026-12-31) */
+.debt-sums button.debt-sum{background:var(--bg);border:1px solid var(--ln-sub);border-radius:18px;padding:12px 14px;font-size:.82rem;text-align:left;color:inherit;cursor:pointer;width:100%}
+.debt-sums button.debt-sum b{display:block;font-size:1.08rem;margin-top:2px}
+.debt-sums button.debt-sum small{opacity:.65;font-size:.68rem}
+.debt-sums button.debt-sum.on{outline:2px solid var(--ac);outline-offset:1px}
+.debt-settled{padding:8px 14px}
+.debt-settled-head{width:100%;display:flex;justify-content:space-between;background:none;border:0;color:inherit;font-weight:700;padding:8px 0;cursor:pointer}
+.debt-settled-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--ln-sub);font-size:.9rem}
+.debt-settled-row .mt{flex:1;min-width:0}.debt-settled-row .mt small{display:block;opacity:.65}
+.debt-settled-row .chip{padding:4px 9px;font-size:.75rem}

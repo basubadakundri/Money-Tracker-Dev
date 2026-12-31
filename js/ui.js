@@ -325,13 +325,25 @@ function vDe(){
         (r>0?'<button class="chip" data-act="dpay" data-id="'+d.id+'">'+(n>0?"Record Payment":"Record Repayment")+'</button>':"")+
       '</div></div></div>';
   };
-  var sec=function(k,h){
-    var a=ds.filter(function(d){ return debtOwn(d)===(k==="owe"); })
-      .sort(function(x,y){ var rx=rem(x)>0?0:1, ry=rem(y)>0?0:1; return rx-ry || String(x.due||"9999").localeCompare(String(y.due||"9999")); });
-    return a.length?'<h2>'+h+'</h2><div class="g3" style="margin-bottom:18px">'+a.map(card).join("")+'</div>':"";
+  var f=V.debtFilter||"all";
+  var match=function(d){ return f==="all" || debtOwn(d)===(f==="owe"); };
+  var active=ds.filter(function(d){ return match(d)&&rem(d)>0; })
+    .sort(function(x,y){ return String(x.due||"9999").localeCompare(String(y.due||"9999")); });
+  var settled=ds.filter(function(d){ return match(d)&&rem(d)<=0; });
+  var shortCard=function(d){
+    return '<div class="debt-settled-row"><span class="avatar" aria-hidden="true">'+e(SyncCore.initials(d.who))+'</span><div class="mt"><b>'+e(d.who)+'</b><small>Settled</small></div>'+
+      '<button class="chip" data-act="dhist" data-id="'+d.id+'">History</button>'+
+      '<button class="chip" data-act="dadd" data-id="'+d.id+'">+ Add</button>'+
+      '<button class="ib" data-act="dedit" data-id="'+d.id+'" aria-label="Edit">✎</button>'+
+      '<button class="ib" data-act="ddel" data-id="'+d.id+'" aria-label="Delete">✕</button></div>';
   };
-  return '<div class="card"><div class="sm3"><div>You owe<b style="color:var(--ex)">'+$m(ow)+'</b></div><div>Owed to you<b style="color:var(--in)">'+$m(lt)+'</b></div><div>Net<b>'+$m(lt-ow)+'</b></div></div><p class="mu" style="margin:10px 0 0">One net balance per person. If money goes both ways, only the net left is shown.</p></div>'+
-  (ds.length ? sec("owe","Loans and money you owe")+sec("lent","Money owed to you") : '<div class="card empty">Track personal loans, udhaar or credit card balances.<br><button class="btn" style="margin-top:12px" data-act="dnew">Add your first entry</button></div>');
+  var sumBtn=function(key,label,val,color){
+    return '<button type="button" class="debt-sum'+(f===key?" on":"")+'" data-act="dfilter" data-f="'+key+'" aria-pressed="'+(f===key)+'">'+label+'<b style="color:'+color+'">'+$m(val)+'</b><small>'+(f===key&&key!=="all"?"Tap again for all":key==="all"?"Show all":"Tap to filter")+'</small></button>';
+  };
+  return '<div class="card"><div class="sm3 debt-sums">'+sumBtn("owe","You owe",ow,"var(--ex)")+sumBtn("lent","Owed to you",lt,"var(--in)")+sumBtn("all","Net / All",lt-ow,"inherit")+'</div><p class="mu" style="margin:10px 0 0">One net balance per person. Tap You owe or Owed to you to filter.</p></div>'+
+  (!ds.length ? '<div class="card empty">Track personal loans, udhaar or credit card balances.<br><button class="btn" style="margin-top:12px" data-act="dnew">Add your first entry</button></div>' :
+   (active.length?'<div class="g3" style="margin-bottom:18px">'+active.map(card).join("")+'</div>':'<div class="card empty">Nothing active here.</div>')+
+   (settled.length?'<div class="card debt-settled"><button type="button" class="debt-settled-head" data-act="dsettled" aria-expanded="'+!!V.debtSettledOpen+'">Settled ('+settled.length+') <span>'+(V.debtSettledOpen?"▲":"▼")+'</span></button>'+(V.debtSettledOpen?settled.map(shortCard).join(""):"")+'</div>':""));
 }
 
 function vSe(){

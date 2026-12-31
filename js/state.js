@@ -76,7 +76,7 @@ var addM = function(m,n){ var a=m.split("-"); return ym(new Date(+a[0],+a[1]-1+n
 var ML = function(m,s){ var a=m.split("-"); return new Date(+a[0],+a[1]-1,1).toLocaleString("en",s?{month:"short"}:{month:"long",year:"numeric"}); };
 var fd = function(d){ return new Date(d+"T00:00:00").toLocaleDateString("en",{day:"numeric",month:"short"}); };
 
-var nf, V = { view:"overview", month:ym(new Date()), q:"", ft:"all", fc:"all", trendMode:"daily" };
+var nf, V = { view:"overview", month:ym(new Date()), q:"", ft:"all", fc:"all", trendMode:"daily", debtFilter:"all", debtSettledOpen:false };
 function mk(){ nf = new Intl.NumberFormat(LOC[S.cur]||"en-IN",{ style:"currency", currency:S.cur, minimumFractionDigits:0, maximumFractionDigits:2 }); }
 var $m = function(n){ return nf.format(n); };
 var curSym = function(){ try{ var p=nf.formatToParts(0).find(function(x){return x.type==="currency";}); return p?p.value:S.cur; }catch(e){ return S.cur; } };

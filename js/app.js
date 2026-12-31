@@ -62,6 +62,8 @@ document.addEventListener("click",function(ev){
   else if(a==="gedit") goalModal(id);
   else if(a==="gfund") fundModal(id);
   else if(a==="gdel"){ if(confirm("Delete this goal?")){ S.goals = S.goals.filter(function(g){ return g.id!=id; }); persist(); } }
+  else if(a==="dfilter"){ V.debtFilter = (V.debtFilter===el.dataset.f && el.dataset.f!=="all") ? "all" : el.dataset.f; render(); }
+  else if(a==="dsettled"){ V.debtSettledOpen=!V.debtSettledOpen; render(); }
   else if(a==="dnew") debtModal();
   else if(a==="dedit") debtModal(id);
   else if(a==="dpay") payModal(id);

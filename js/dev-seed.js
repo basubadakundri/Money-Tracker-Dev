@@ -65,7 +65,13 @@
       { id:id++, kind:"lent", who:"[DEV] Friend A", amt:5000, rate:0, term:0, emi:0, due:dstr(-15), note:"Lent for test", paid:2000,
         pays:[{date:dstr(5), amt:2000, int:0}], adds:[{date:dstr(20), amt:5000, note:"Initial"}] },
       { id:id++, kind:"owe", who:"[DEV] Friend B", amt:3000, rate:0, term:0, emi:0, due:dstr(-10), note:"Owe for test", paid:0,
-        pays:[], adds:[{date:dstr(9), amt:3000, note:"Initial"}] }
+        pays:[], adds:[{date:dstr(9), amt:3000, note:"Initial"}] },
+      { id:id++, kind:"lent", who:"[DEV] Friend C (net test)", amt:4000, rate:0, term:0, emi:0, due:"", note:"I took 2000, he took 4000", paid:2000,
+        pays:[], adds:[],
+        moves:[
+          { id:"dev-net-1", type:"borrow", date:dstr(6), amt:2000, int:0, note:"I took", delta:2000 },
+          { id:"dev-net-2", type:"lend", date:dstr(2), amt:4000, int:0, note:"He took", delta:-4000 }
+        ] }
     ]);
     if (!(S.rules||[]).some(function(g){return g && String(g.note||"").indexOf("[DEV]")===0;})) S.rules = (S.rules||[]).concat([
       { id:id++, type:"expense", amt:18000, cat:"Rent and Bills", mode:"Bank", note:"[DEV] Rent", day:1, gen:ymOffset(0) },

@@ -67,6 +67,15 @@ document.addEventListener("click",function(ev){
   else if(a==="dpay") payModal(id);
   else if(a==="dadd") topupModal(id);
   else if(a==="dhist") historyModal(id);
+  else if(a==="dmoveedit") debtMoveModal(id, el.dataset.mid);
+  else if(a==="dmovedel"){
+    var dd=S.debts.find(function(x){ return x.id==id; });
+    if(dd && confirm("Delete this record? Net balance will update.")){
+      dd.moves=(dd.moves||[]).filter(function(x){ return String(x.id)!==String(el.dataset.mid); });
+      syncDebt(dd); persist("Record deleted — "+debtNetText(dd));
+      setTimeout(function(){ historyModal(dd.id); },0);
+    }
+  }
   else if(a==="ddel"){ if(confirm("Delete this loan entry?")){ S.debts = S.debts.filter(function(x){ return x.id!=id; }); persist(); } }
   else if(a==="close") closeM();
   else if(a==="gsbtn"){
